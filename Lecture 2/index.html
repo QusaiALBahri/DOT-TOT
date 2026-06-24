@@ -48,17 +48,20 @@
     h3{font-weight:700}
     .hero p{max-width:860px;margin:0;color:rgba(255,255,255,.94)}
     .quick,.navline{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-    .quick a,.navline a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:700}
+    .quick a,.navline a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:700;text-align:center}
     .quick a{background:#fef3c7;color:#083344}.navline a{background:#eefaf8;color:#124e58}
     .layout{max-width:1180px;margin:0 auto;padding:0 20px 56px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px}
-    .toc,.content{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .layout > *{min-width:0}
+    .hero-card{min-width:0;background:linear-gradient(135deg,rgba(17,94,89,.96),rgba(14,116,144,.92));color:#fff;padding:32px}
+    .toc,.content{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
     .toc{padding:22px 20px;position:sticky;top:18px}
     .toc h2{margin-top:0;border:0;padding:0;font-size:1.2rem}.toc a{display:block;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--muted)} .toc a:hover{background:#f4f8f7;color:var(--brand)}
     .content{padding:30px 28px 38px}
     .box,.task,.result,.warn{padding:18px;border-radius:18px;margin:18px 0}
     .box{background:var(--gold);border:1px solid #f2dfaa}.task{background:var(--green);border:1px solid #bbf7d0}.result{background:var(--soft);border:1px solid #bfdbfe}.warn{background:var(--warm);border:1px solid #fed7aa}
-    table{width:100%;border-collapse:collapse;border:1px solid var(--line);margin:16px 0 22px;border-radius:18px;overflow:hidden}
-    th,td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:right} th{background:#f7f3ec} tr:last-child td{border-bottom:0}
+    .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 22px}
+    table{width:100%;border-collapse:collapse;border:1px solid var(--line);margin:0;border-radius:18px;overflow:hidden}
+    th,td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:right;overflow-wrap:anywhere} th{background:#f7f3ec} tr:last-child td{border-bottom:0}
     ul,ol{padding-right:20px}
     .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
     .shot{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
@@ -66,6 +69,7 @@
     .shot p{margin:0;padding:12px 14px;color:var(--muted);font-size:.95rem}
     @media (max-width:960px){.layout{grid-template-columns:1fr}.toc{position:static}}
     @media (max-width:760px){.gallery{grid-template-columns:1fr}}
+    @media (max-width:640px){.hero{padding:24px 14px 20px}.hero-card,.content,.toc{padding:18px}.quick a,.navline a{width:100%}}
   </style>
 </head>
 <body>
@@ -117,6 +121,7 @@
       </section>
       <section id="links">
         <h2>الروابط الرسمية</h2>
+        <div class="table-wrap">
         <table>
           <thead><tr><th>الأداة</th><th>الرابط</th><th>الاستخدام</th></tr></thead>
           <tbody>
@@ -130,6 +135,7 @@
             <tr><td>فيديو المحاضرة</td><td><a href="https://vimeo.com/1203865166/a6736fa5f7" target="_blank" rel="noopener noreferrer">Vimeo</a></td><td>المصدر الأصلي</td></tr>
           </tbody>
         </table>
+        </div>
       </section>
       <section id="watermark">
         <h2>مشكلة Watermark</h2>
@@ -217,6 +223,7 @@
       </section>
       <section id="tasks">
         <h2>المهام المطلوبة</h2>
+        <div class="table-wrap">
         <table>
           <thead><tr><th>المهمة</th><th>الأداة</th><th>النتيجة</th></tr></thead>
           <tbody>
@@ -228,6 +235,7 @@
             <tr><td>دمج كل العناصر</td><td>Canva</td><td>فيديو مجمع نهائي</td></tr>
           </tbody>
         </table>
+        </div>
       </section>
       <section id="workflow">
         <h2>أفضل Workflow للمحاضرة الثانية</h2>

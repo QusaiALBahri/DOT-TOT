@@ -130,7 +130,16 @@
       align-items: start;
     }
 
+    .layout > * {
+      min-width: 0;
+    }
+
+    .hero-card {
+      min-width: 0;
+    }
+
     .toc, .content {
+      min-width: 0;
       background: var(--paper);
       border: 1px solid rgba(223,213,198,.95);
       border-radius: var(--radius);
@@ -313,10 +322,16 @@
       overflow: auto;
     }
 
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 16px 0 24px;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 16px 0 24px;
+      margin: 0;
       overflow: hidden;
       border-radius: 18px;
       border: 1px solid var(--line);
@@ -327,6 +342,7 @@
       border-bottom: 1px solid var(--line);
       vertical-align: top;
       text-align: right;
+      overflow-wrap: anywhere;
     }
 
     th {
@@ -378,6 +394,26 @@
     @media (max-width: 760px) {
       .gallery {
         grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 24px 14px 20px;
+      }
+
+      .hero-card,
+      .content,
+      .toc {
+        padding: 18px;
+      }
+
+      .quick-links a,
+      .site-nav a,
+      .toc-nav a {
+        width: 100%;
+      }
+
+      .breadcrumb {
+        font-size: .88rem;
       }
     }
   </style>
@@ -455,6 +491,7 @@
       <section id="links">
         <h2>الروابط الرسمية السريعة</h2>
         <p>هذه الروابط أضيفت لتجعل الصفحة عملية بالكامل. بدل أن يقرأ المتدرب فقط، يستطيع أن ينتقل مباشرة إلى الأداة ويبدأ التنفيذ.</p>
+        <div class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -516,6 +553,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
       </section>
 
       <section id="tools">
@@ -740,6 +778,7 @@
 
       <section id="tasks">
         <h2>المهام المطلوبة من المتدربين</h2>
+        <div class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -800,6 +839,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
         <div class="note">
           <p>لا يوجد في الفيديو اختبار رسمي مكتوب، لكن التطبيق العملي هو التقييم الحقيقي. كل ناتج تنجزه هنا يعتبر جزءًا من التقييم النهائي.</p>
         </div>
