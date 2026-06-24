@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOT-TOT | المحاضرة الثانية</title>
+  <style>
+    :root{
+      --bg:#f6f1e8; --paper:#fffdf9; --ink:#1f2937; --muted:#5f6b7a; --line:#dfd7c9;
+      --brand:#0f766e; --soft:#eff6ff; --green:#f0fdf4; --warm:#fff7ed; --gold:#fffbeb;
+      --radius:22px; --shadow:0 18px 44px rgba(17,24,39,.08);
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("../assets/fonts/thmanyahserifdisplay-Regular.woff2") format("woff2");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("../assets/fonts/thmanyahserifdisplay-Medium.woff2") format("woff2");
+      font-weight:500;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("../assets/fonts/thmanyahserifdisplay-Bold.woff2") format("woff2");
+      font-weight:700;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("../assets/fonts/thmanyahserifdisplay-Black.woff2") format("woff2");
+      font-weight:900;
+      font-style:normal;
+      font-display:swap;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.85;
+      background:radial-gradient(circle at top right,rgba(15,118,110,.12),transparent 26%),radial-gradient(circle at top left,rgba(180,83,9,.10),transparent 22%),linear-gradient(180deg,#fcfaf6,var(--bg));}
+    a{color:var(--brand)}
+    .hero{max-width:1180px;margin:0 auto;padding:56px 20px 28px}
+    .hero-card{background:linear-gradient(135deg,rgba(17,94,89,.96),rgba(14,116,144,.92));color:#fff;border-radius:28px;padding:32px;box-shadow:var(--shadow)}
+    .eyebrow{display:inline-block;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;font-size:14px;margin-bottom:12px}
+    h1,h2,h3{line-height:1.35;margin:0 0 14px;font-family:"Thmanyah Serif Display","Times New Roman",serif} h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:900} h2{font-size:clamp(1.45rem,2.2vw,1.95rem);margin-top:34px;padding-bottom:10px;border-bottom:2px solid var(--line);font-weight:700}
+    h3{font-weight:700}
+    .hero p{max-width:860px;margin:0;color:rgba(255,255,255,.94)}
+    .quick,.navline{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .quick a,.navline a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:700}
+    .quick a{background:#fef3c7;color:#083344}.navline a{background:#eefaf8;color:#124e58}
+    .layout{max-width:1180px;margin:0 auto;padding:0 20px 56px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px}
+    .toc,.content{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .toc{padding:22px 20px;position:sticky;top:18px}
+    .toc h2{margin-top:0;border:0;padding:0;font-size:1.2rem}.toc a{display:block;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--muted)} .toc a:hover{background:#f4f8f7;color:var(--brand)}
+    .content{padding:30px 28px 38px}
+    .box,.task,.result,.warn{padding:18px;border-radius:18px;margin:18px 0}
+    .box{background:var(--gold);border:1px solid #f2dfaa}.task{background:var(--green);border:1px solid #bbf7d0}.result{background:var(--soft);border:1px solid #bfdbfe}.warn{background:var(--warm);border:1px solid #fed7aa}
+    table{width:100%;border-collapse:collapse;border:1px solid var(--line);margin:16px 0 22px;border-radius:18px;overflow:hidden}
+    th,td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:right} th{background:#f7f3ec} tr:last-child td{border-bottom:0}
+    ul,ol{padding-right:20px}
+    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+    .shot{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+    .shot img{display:block;width:100%;height:auto}
+    .shot p{margin:0;padding:12px 14px;color:var(--muted);font-size:.95rem}
+    @media (max-width:960px){.layout{grid-template-columns:1fr}.toc{position:static}}
+    @media (max-width:760px){.gallery{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-card">
+      <div class="eyebrow">DOT-TOT</div>
+      <h1>المحاضرة الثانية: إصلاح الفيديوهات المجانية، Avatar Video، والصوتيات</h1>
+      <p>هذه الصفحة تحول المحاضرة الثانية إلى دليل عملي يشرح كيف نتعامل مع Watermarks، كيف ننزل الفيديو، كيف ننشئ Avatar Video، كيف نصنع Voice Over ومؤثرات، وكيف نجمع الصوت والفيديو داخل مسار إنتاج واحد.</p>
+      <div class="quick">
+        <a href="../index.html">العودة للرئيسية</a>
+        <a href="https://123apps.com/" target="_blank" rel="noopener noreferrer">فتح 123Apps</a>
+        <a href="https://vmake.ai/" target="_blank" rel="noopener noreferrer">فتح Vmake</a>
+        <a href="https://www.heygen.com/" target="_blank" rel="noopener noreferrer">فتح HeyGen</a>
+        <a href="https://elevenlabs.io/" target="_blank" rel="noopener noreferrer">فتح ElevenLabs</a>
+        <a href="https://suno.com/" target="_blank" rel="noopener noreferrer">فتح Suno</a>
+      </div>
+      <div class="navline">
+        <a href="../Lecture 1/index.html">المحاضرة الأولى</a>
+        <a href="../Lecture 3/index.html">المحاضرة الثالثة</a>
+        <a href="lecture-2-tutorial-ar.md">نسخة Markdown</a>
+        <a href="https://vimeo.com/1203865166/a6736fa5f7" target="_blank" rel="noopener noreferrer">رابط فيديو المحاضرة</a>
+      </div>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="toc">
+      <h2>الفهرس</h2>
+      <a href="#overview">نظرة عامة</a>
+      <a href="#links">الروابط الرسمية</a>
+      <a href="#watermark">مشكلة Watermark</a>
+      <a href="#video-tools">أدوات فيديو إضافية</a>
+      <a href="#apps123">Tutorial: 123Apps</a>
+      <a href="#vmake">Tutorial: Vmake</a>
+      <a href="#download">تنزيل الفيديو</a>
+      <a href="#heygen">Tutorial: HeyGen</a>
+      <a href="#canva">Canva والصوت</a>
+      <a href="#eleven">Tutorial: ElevenLabs</a>
+      <a href="#suno">Tutorial: Suno</a>
+      <a href="#meta">Meta Research</a>
+      <a href="#tasks">المهام المطلوبة</a>
+      <a href="#workflow">أفضل Workflow</a>
+      <a href="#shots">لقطات شاشة</a>
+      <a href="#summary">الخلاصة</a>
+    </aside>
+    <article class="content">
+      <section id="overview">
+        <h2>نظرة عامة</h2>
+        <div class="box"><p>المحاضرة الثانية تركز على الجانب الذي يواجهه المتدرب فورًا عند التطبيق: الفيديو المجاني ليس مثاليًا، التنزيل قد يكون مقيدًا، الصوت قد يكون ضعيفًا، والنتيجة النهائية تحتاج إلى تركيب. لذلك هذه الجلسة تبني المسار العملي الكامل من حل المشكلة إلى إخراج المنتج.</p></div>
+      </section>
+      <section id="links">
+        <h2>الروابط الرسمية</h2>
+        <table>
+          <thead><tr><th>الأداة</th><th>الرابط</th><th>الاستخدام</th></tr></thead>
+          <tbody>
+            <tr><td>123Apps</td><td><a href="https://123apps.com/" target="_blank" rel="noopener noreferrer">123apps.com</a></td><td>تقسيم الفيديو ومعالجة Watermark</td></tr>
+            <tr><td>Vmake</td><td><a href="https://vmake.ai/" target="_blank" rel="noopener noreferrer">vmake.ai</a></td><td>إزالة Watermark بالذكاء الاصطناعي</td></tr>
+            <tr><td>HeyGen</td><td><a href="https://www.heygen.com/" target="_blank" rel="noopener noreferrer">heygen.com</a></td><td>Avatar Video</td></tr>
+            <tr><td>Canva</td><td><a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">canva.com</a></td><td>الدمج وتعديل الصوت</td></tr>
+            <tr><td>ElevenLabs</td><td><a href="https://elevenlabs.io/" target="_blank" rel="noopener noreferrer">elevenlabs.io</a></td><td>Voice Over والمؤثرات</td></tr>
+            <tr><td>Suno</td><td><a href="https://suno.com/" target="_blank" rel="noopener noreferrer">suno.com</a></td><td>الموسيقى</td></tr>
+            <tr><td>Meta Research</td><td><a href="https://ai.meta.com/research/" target="_blank" rel="noopener noreferrer">ai.meta.com/research</a></td><td>أدوات 3D وCutout</td></tr>
+            <tr><td>فيديو المحاضرة</td><td><a href="https://vimeo.com/1203865166/a6736fa5f7" target="_blank" rel="noopener noreferrer">Vimeo</a></td><td>المصدر الأصلي</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="watermark">
+        <h2>مشكلة Watermark</h2>
+        <p>المدرب انطلق من مشكلة عملية جدًا: بعض الأدوات المجانية تعطي فيديو جيدًا لكن عليه Watermark. لذلك انتقل مباشرة إلى طرق إزالة أو تقليل أثر Watermark بدل الاكتفاء بالشكوى من المشكلة.</p>
+      </section>
+      <section id="video-tools">
+        <h2>أدوات فيديو إضافية ذُكرت في المحاضرة</h2>
+        <ul>
+          <li><strong>Pika:</strong> ذُكر كخيار يعطي Credits مجانية أولية ومناسب للتجريب السريع.</li>
+          <li><strong>PixVerse:</strong> ظهر كمثال على أداة قد تعطي نتائج جيدة لكن يجب فحص مسألة الـ Watermark والتصدير فيها قبل الاعتماد عليها.</li>
+          <li><strong>LipSync.ai:</strong> ذُكر كأداة مفيدة لتحريك الشفاه وربط الصوت بالشخصية أو الفيديو.</li>
+          <li><strong>SaveFrom / Video Downloader:</strong> ذُكرا كحلول بديلة لتنزيل الفيديو عندما تمنع المنصة التنزيل المباشر.</li>
+        </ul>
+        <div class="warn"><p>الفكرة التعليمية هنا ليست جمع الأدوات فقط، بل فهم حدود كل أداة: هل فيها Watermark؟ هل التنزيل مجاني؟ هل الرصيد يتجدد؟</p></div>
+      </section>
+      <section id="apps123">
+        <h2>Tutorial: إزالة Watermark باستخدام 123Apps</h2>
+        <ol>
+          <li>ارفع الفيديو.</li>
+          <li>حدد مكان الـ Watermark.</li>
+          <li>إذا كان هناك أكثر من Watermark في أماكن مختلفة، استخدم Split.</li>
+          <li>عالج كل جزء على حدة.</li>
+          <li>نزّل النسخة الناتجة.</li>
+        </ol>
+        <div class="warn"><p>إذا طبقت نفس الطمس على فيديو كامل فيه أكثر من Watermark في مواضع مختلفة، قد تجعل الصورة مبكسلة أكثر مما ينبغي.</p></div>
+      </section>
+      <section id="vmake">
+        <h2>Tutorial: إزالة Watermark باستخدام Vmake</h2>
+        <ol>
+          <li>ارفع الفيديو في Vmake.</li>
+          <li>دع الأداة تحدد الـ Watermark تلقائيًا.</li>
+          <li>راجع النتيجة بصريًا.</li>
+          <li>إن كانت مقبولة، نزّل الفيديو واستخدمه.</li>
+        </ol>
+        <div class="result"><p><strong>الفائدة:</strong> في بعض الحالات تكون النتيجة أنظف من الطرق اليدوية البسيطة.</p></div>
+      </section>
+      <section id="download">
+        <h2>حل مشكلة تنزيل الفيديو</h2>
+        <p>عندما تمنع الأداة تنزيل الفيديو إلا باشتراك، شرح المدرب مسارًا عمليًا باستخدام أداة تنزيل أو Extension مناسب. الفكرة الأساسية هي التقاط ملف الفيديو من الصفحة نفسها بعد تشغيله.</p>
+      </section>
+      <section id="heygen">
+        <h2>Tutorial: إنشاء Avatar Video في HeyGen</h2>
+        <ol>
+          <li>افتح HeyGen.</li>
+          <li>اختر Avatar.</li>
+          <li>ارفع صورة أو اختر شخصية جاهزة.</li>
+          <li>اكتب Script واضحًا.</li>
+          <li>اختر الصوت المناسب.</li>
+          <li>ابدأ Generate.</li>
+        </ol>
+        <div class="task"><p><strong>المهمة:</strong> أنشئ فيديو ترحيبي قصير يقول فيه Avatar سطرين أو ثلاثة بالعربية.</p></div>
+      </section>
+      <section id="canva">
+        <h2>Canva والصوت</h2>
+        <p>في هذه الجلسة، Canva ظهرت كأداة تجميع وتعديل. من أهم ما شرحه المدرب: استخراج الصوت من الفيديو ثم التحكم في شدته.</p>
+        <ol>
+          <li>ارفع الفيديو.</li>
+          <li>اختر Extract Audio.</li>
+          <li>اضبط Volume للصوت الناتج.</li>
+          <li>أضف طبقات صوتية أخرى إذا احتجت.</li>
+        </ol>
+      </section>
+      <section id="eleven">
+        <h2>Tutorial: ElevenLabs</h2>
+        <h3>Text to Speech</h3>
+        <ol>
+          <li>جهز النص في ChatGPT.</li>
+          <li>الصقه في ElevenLabs.</li>
+          <li>اختر Voice مناسبًا.</li>
+          <li>Generate ثم Download.</li>
+        </ol>
+        <h3>Sound Effects</h3>
+        <p>اكتب وصف المؤثر، ويفضل بالإنجليزية إذا لم تفهمه الأداة بالعربية، ثم نزّل المؤثرات الناتجة.</p>
+        <h3>Voice Isolator وVoice Changer</h3>
+        <p>ارفع الصوت لتنظيفه أو غيّر نبرة الصوت حسب الحاجة.</p>
+      </section>
+      <section id="suno">
+        <h2>Tutorial: Suno</h2>
+        <p>المدرب استخدم Suno لصناعة الموسيقى وشرح بعض الإعدادات مثل male/female وWeirdness وStyle Influence، مع التأكيد أن الاستخدام التجاري للنسخة المجانية ليس المسار المفضل.</p>
+      </section>
+      <section id="meta">
+        <h2>Meta Research: 3D وCutout</h2>
+        <p>عُرضت أدوات Meta البحثية كمساحة تجريبية إضافية، خاصة لتحويل الصور إلى مخرجات أكثر مرونة مثل 3D أو Video Cutout، مع ملاحظة أن الخدمة قد تكون غير مستقرة أحيانًا وقت الضغط.</p>
+        <div class="box"><p>رغم أن بعض هذه الأدوات لم تعمل باستقرار كامل أثناء الجلسة، فإن ذكرها مهم لأنها تشير إلى اتجاهات مستقبلية في أدوات القص، والتحويل ثلاثي الأبعاد، وإعادة الاستخدام داخل المونتاج.</p></div>
+      </section>
+      <section id="tasks">
+        <h2>المهام المطلوبة</h2>
+        <table>
+          <thead><tr><th>المهمة</th><th>الأداة</th><th>النتيجة</th></tr></thead>
+          <tbody>
+            <tr><td>إزالة Watermark</td><td>123Apps أو Vmake</td><td>فيديو أنظف</td></tr>
+            <tr><td>إنشاء Avatar Video</td><td>HeyGen</td><td>فيديو ناطق</td></tr>
+            <tr><td>إنشاء Voice Over عربي</td><td>ElevenLabs</td><td>ملف صوتي واضح</td></tr>
+            <tr><td>إنشاء مؤثر صوتي</td><td>ElevenLabs</td><td>Effect قابل للدمج</td></tr>
+            <tr><td>إنشاء موسيقى</td><td>Suno</td><td>موسيقى أو أغنية</td></tr>
+            <tr><td>دمج كل العناصر</td><td>Canva</td><td>فيديو مجمع نهائي</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="workflow">
+        <h2>أفضل Workflow للمحاضرة الثانية</h2>
+        <ul>
+          <li>فيديو مجاني -> إزالة Watermark</li>
+          <li>شخصية أو صورة -> HeyGen Avatar</li>
+          <li>نص -> ElevenLabs Voice Over</li>
+          <li>موسيقى -> Suno</li>
+          <li>مؤثرات -> ElevenLabs Sound Effects</li>
+          <li>دمج نهائي -> Canva</li>
+        </ul>
+      </section>
+      <section id="shots">
+        <h2>لقطات شاشة مقترحة</h2>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="assets/l2-watermark-a.jpg" alt="سياق مشكلة العلامة المائية">
+            <p>لقطة من الجزء الذي يناقش أدوات الفيديو المجانية وحدودها، مع الإشارة إلى مشكلة العلامة المائية والاعتماد على النتائج قبل التصدير.</p>
+          </figure>
+          <figure class="shot">
+            <img src="assets/l2-123apps.jpg" alt="تقسيم الفيديو في 123Apps">
+            <p>استخدام Split داخل 123Apps لمعالجة جزء محدد من الفيديو بدل معالجة الملف كله دفعة واحدة.</p>
+          </figure>
+          <figure class="shot">
+            <img src="assets/l2-heygen.jpg" alt="اختيار صوت داخل HeyGen">
+            <p>اختيار صوت Avatar داخل HeyGen مع تصفية الأصوات بحسب اللغة.</p>
+          </figure>
+          <figure class="shot">
+            <img src="assets/l2-elevenlabs-better.jpg" alt="واجهة ElevenLabs للنص إلى صوت">
+            <p>واجهة ElevenLabs أثناء تحويل نص عربي إلى Voice Over مع إعدادات السرعة والثبات.</p>
+          </figure>
+        </div>
+      </section>
+      <section id="summary">
+        <h2>الخلاصة</h2>
+        <div class="box"><p>المحاضرة الثانية تبني مرحلة التنفيذ الحقيقي: تصلح مشاكل الفيديو، تضيف صوتًا وموسيقى ومؤثرات، وتجمع كل ذلك في Workflow واحد. وهي أيضًا مهمة لأنها لم تكتفِ بأداة واحدة، بل عرّفت المتدرب على بدائل مثل Pika وPixVerse وLipSync وMeta Research إلى جانب أدوات التنفيذ الأساسية.</p></div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

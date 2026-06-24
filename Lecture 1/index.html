@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOT-TOT | المحاضرة الأولى</title>
+  <style>
+    :root{
+      --bg:#f7f3ec; --paper:#fffdfa; --ink:#1f2937; --muted:#5f6b7a; --line:#dfd7c9;
+      --brand:#0f766e; --brand2:#b45309; --soft:#f0fdf4; --warm:#fff7ed; --blue:#eff6ff;
+      --radius:22px; --shadow:0 18px 44px rgba(17,24,39,.08);
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("../assets/fonts/thmanyahserifdisplay-Regular.woff2") format("woff2");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("../assets/fonts/thmanyahserifdisplay-Medium.woff2") format("woff2");
+      font-weight:500;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("../assets/fonts/thmanyahserifdisplay-Bold.woff2") format("woff2");
+      font-weight:700;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("../assets/fonts/thmanyahserifdisplay-Black.woff2") format("woff2");
+      font-weight:900;
+      font-style:normal;
+      font-display:swap;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85;color:var(--ink);
+      background:radial-gradient(circle at top right,rgba(15,118,110,.12),transparent 26%),radial-gradient(circle at top left,rgba(180,83,9,.10),transparent 22%),linear-gradient(180deg,#fcfaf6,var(--bg));}
+    a{color:var(--brand)}
+    .hero{max-width:1180px;margin:0 auto;padding:56px 20px 28px}
+    .hero-card{background:linear-gradient(135deg,rgba(15,118,110,.96),rgba(17,94,89,.92));color:#fff;border-radius:28px;padding:32px;box-shadow:var(--shadow)}
+    .eyebrow{display:inline-block;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;font-size:14px;margin-bottom:12px}
+    h1,h2,h3{line-height:1.35;margin:0 0 14px;font-family:"Thmanyah Serif Display","Times New Roman",serif} h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:900} h2{font-size:clamp(1.45rem,2.2vw,1.95rem);margin-top:34px;padding-bottom:10px;border-bottom:2px solid var(--line);font-weight:700}
+    h3{font-weight:700}
+    .hero p{max-width:860px;margin:0;color:rgba(255,255,255,.94)}
+    .quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .quick a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:14px;background:#fef3c7;color:#083344;text-decoration:none;font-weight:700}
+    .layout{max-width:1180px;margin:0 auto;padding:0 20px 56px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px}
+    .toc,.content{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .toc{padding:22px 20px;position:sticky;top:18px}
+    .toc h2{margin-top:0;border:0;padding:0;font-size:1.2rem}
+    .toc a{display:block;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--muted)}
+    .toc a:hover{background:#f4f8f7;color:var(--brand)}
+    .content{padding:30px 28px 38px}
+    .box,.task,.result,.warn{padding:18px;border-radius:18px;margin:18px 0}
+    .box{background:#fffbeb;border:1px solid #f2dfaa}.task{background:var(--soft);border:1px solid #bbf7d0}.result{background:var(--blue);border:1px solid #bfdbfe}.warn{background:var(--warm);border:1px solid #fed7aa}
+    table{width:100%;border-collapse:collapse;border:1px solid var(--line);margin:16px 0 22px;border-radius:18px;overflow:hidden}
+    th,td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:right} th{background:#f7f3ec} tr:last-child td{border-bottom:0}
+    ul,ol{padding-right:20px}
+    pre{background:#0f172a;color:#e5eefc;padding:18px;border-radius:18px;overflow:auto;direction:ltr;text-align:left}
+    .navline{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .navline a{display:inline-block;padding:10px 14px;border-radius:12px;background:#f3f8f7;text-decoration:none}
+    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+    .shot{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+    .shot img{display:block;width:100%;height:auto}
+    .shot p{margin:0;padding:12px 14px;color:var(--muted);font-size:.95rem}
+    @media (max-width:960px){.layout{grid-template-columns:1fr}.toc{position:static}}
+    @media (max-width:760px){.gallery{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-card">
+      <div class="eyebrow">DOT-TOT</div>
+      <h1>المحاضرة الأولى: اختيار الأداة، كتابة Prompt قوي، والبدء في المواقع والفيديو</h1>
+      <p>هذه الصفحة تحول المحاضرة الأولى إلى دليل تدريبي عملي: مقارنة الأدوات، قاعدة الـ Prompt، الفرق بين Agent وChatbot، إنشاء موقع عبر Design Arena، توليد فيديو عبر Meta AI، وبناء مشاهد مرئية عبر Kling مع ربطها في Canva.</p>
+      <div class="quick">
+        <a href="../index.html">العودة للرئيسية</a>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">فتح ChatGPT</a>
+        <a href="https://designarena.ai/" target="_blank" rel="noopener noreferrer">فتح Design Arena</a>
+        <a href="https://www.meta.ai/" target="_blank" rel="noopener noreferrer">فتح Meta AI</a>
+        <a href="https://klingai.com/" target="_blank" rel="noopener noreferrer">فتح Kling</a>
+        <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">فتح Canva</a>
+      </div>
+      <div class="navline">
+        <a href="../Lecture 2/index.html">المحاضرة الثانية</a>
+        <a href="../Lecture 3/index.html">المحاضرة الثالثة</a>
+        <a href="lecture-1-tutorial-ar.md">نسخة Markdown</a>
+        <a href="https://vimeo.com/1203468005/b82e151a6f" target="_blank" rel="noopener noreferrer">رابط فيديو المحاضرة</a>
+      </div>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="toc">
+      <h2>الفهرس</h2>
+      <a href="#overview">نظرة عامة</a>
+      <a href="#links">الروابط الرسمية</a>
+      <a href="#tools">مقارنة الأدوات</a>
+      <a href="#prompt">قاعدة الـ Prompt</a>
+      <a href="#agent">Agent vs Chatbot</a>
+      <a href="#arena">Tutorial: Design Arena</a>
+      <a href="#meta">Tutorial: Meta AI</a>
+      <a href="#kling">Tutorial: Kling والمشاهد</a>
+      <a href="#canva">الدمج في Canva</a>
+      <a href="#tasks">المهام المطلوبة</a>
+      <a href="#workflow">أفضل Workflow</a>
+      <a href="#shots">لقطات شاشة مقترحة</a>
+      <a href="#summary">الخلاصة</a>
+    </aside>
+    <article class="content">
+      <section id="overview">
+        <h2>نظرة عامة</h2>
+        <div class="box"><p>المحاضرة الأولى تضع الأساس الذهني والتقني للدورة كلها. الفكرة الرئيسية ليست حفظ أسماء الأدوات، بل تعلم كيف تختار الأداة المناسبة، وكيف تكتب Prompt صحيحًا، ثم كيف تنقل الفكرة إلى موقع أو فيديو أو سلسلة مشاهد قابلة للدمج.</p></div>
+      </section>
+      <section id="links">
+        <h2>الروابط الرسمية</h2>
+        <table>
+          <thead><tr><th>الأداة</th><th>الرابط</th><th>الاستخدام</th></tr></thead>
+          <tbody>
+            <tr><td>ChatGPT</td><td><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">chatgpt.com</a></td><td>تحسين الـ Prompt وكتابة الأفكار</td></tr>
+            <tr><td>Gemini</td><td><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">gemini.google.com</a></td><td>بديل للصور والأفكار</td></tr>
+            <tr><td>Design Arena</td><td><a href="https://designarena.ai/" target="_blank" rel="noopener noreferrer">designarena.ai</a></td><td>إنشاء موقع عبر Agent</td></tr>
+            <tr><td>Meta AI</td><td><a href="https://www.meta.ai/" target="_blank" rel="noopener noreferrer">meta.ai</a></td><td>توليد فيديو</td></tr>
+            <tr><td>Freepik</td><td><a href="https://www.freepik.com/" target="_blank" rel="noopener noreferrer">freepik.com</a></td><td>Templates وعناصر مرئية</td></tr>
+            <tr><td>Kling</td><td><a href="https://klingai.com/" target="_blank" rel="noopener noreferrer">klingai.com</a></td><td>مشاهد Start/End Frame</td></tr>
+            <tr><td>Canva</td><td><a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">canva.com</a></td><td>دمج المشاهد</td></tr>
+            <tr><td>فيديو المحاضرة</td><td><a href="https://vimeo.com/1203468005/b82e151a6f" target="_blank" rel="noopener noreferrer">Vimeo</a></td><td>المصدر الأصلي</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="tools">
+        <h2>مقارنة الأدوات التي شرحها المدرب</h2>
+        <ul>
+          <li><strong>ChatGPT:</strong> الأفضل كبداية لصناعة Prompt قوي ومتوازن في الكتابة والتحليل والإبداع.</li>
+          <li><strong>Gemini:</strong> مناسب للصور وبعض المهام البصرية عندما نحتاج بديلًا سريعًا.</li>
+          <li><strong>Grok:</strong> جيد للحوار ومتابعة الأخبار والـ Trends.</li>
+          <li><strong>Kimi / DeepSeek / Qwen:</strong> أدوات مهمة في المشهد الحالي ويجب معرفة وجودها ومتى قد تكون مفيدة.</li>
+          <li><strong>Copilot:</strong> أقرب لبيئات الأعمال والوثائق والتحليل داخل Office.</li>
+        </ul>
+        <div class="warn"><p>المدرب شدد على أن هذه المقارنة ليست ثابتة، وأن تقييم الأدوات يتغير بسرعة من سنة إلى أخرى.</p></div>
+      </section>
+      <section id="prompt">
+        <h2>قاعدة الـ Prompt</h2>
+        <p>المحاضرة أعادت بناء Prompt احترافي من ستة عناصر: الدور، الهدف، الجمهور، السياق، شكل الإخراج، والقواعد. هذا هو المفتاح الذي يجعل النتيجة أقرب لما في ذهنك.</p>
+        <pre>أنت [الدور]
+هدفك هو [الهدف]
+الجمهور المستهدف هو [الجمهور]
+السياق هو [السياق]
+أريد النتيجة بصيغة [الشكل النهائي]
+مع الالتزام بالقواعد التالية: [القواعد]
+وتجنب: [ما يجب تجنبه]</pre>
+        <div class="task"><p><strong>تطبيق مباشر:</strong> اكتب Prompt خام، ثم اطلب من ChatGPT: "قم بتحسين هذا الـ Prompt بالكامل ليصبح احترافيًا".</p></div>
+      </section>
+      <section id="agent">
+        <h2>الفرق بين Agent وChatbot</h2>
+        <p>النقطة العملية هنا أن الـ Chatbot يجعلك تبني المشروع جزءًا جزءًا، بينما الـ Agent يستلم المشروع ككل ويعود لك بنتيجة شبه مكتملة. هذا هو السبب الذي جعل التدريب ينتقل إلى Design Arena في جزء المواقع.</p>
+      </section>
+      <section id="arena">
+        <h2>Tutorial: إنشاء موقع في Design Arena</h2>
+        <ol>
+          <li>افتح Design Arena.</li>
+          <li>اختر Website.</li>
+          <li>اكتب وصفًا واضحًا للموقع في ChatGPT.</li>
+          <li>حسّن الـ Prompt ثم الصقه داخل الأداة.</li>
+          <li>إذا ظهرت مشاكل Cookies أو تسجيل دخول، امسح بيانات الموقع ثم أعد تسجيل الدخول.</li>
+          <li>انتظر النتيجة وشاركها إذا كانت جيدة.</li>
+        </ol>
+        <div class="result"><p><strong>النتيجة المتوقعة:</strong> موقع أولي أو معاينة منظمة توضح فكرة الـ Agent.</p></div>
+      </section>
+      <section id="meta">
+        <h2>Tutorial: إنشاء فيديو في Meta AI</h2>
+        <ol>
+          <li>جهز الـ Prompt في ChatGPT.</li>
+          <li>اطلب تحسينه وترجمته للإنجليزية عند الحاجة.</li>
+          <li>افتح Meta AI واختر Create Video.</li>
+          <li>ضع الـ Prompt وابدأ التوليد.</li>
+          <li>راجع النتيجة، وانتبه إلى سياسة المحتوى والـ Watermark وطول الفيديو المجاني.</li>
+        </ol>
+        <div class="warn"><p>بعض المشاهد قد تُرفض إذا خالفت سياسة المحتوى، خاصة عندما ترتبط بالعنف أو الخطر أو العناصر الحساسة.</p></div>
+      </section>
+      <section id="kling">
+        <h2>Tutorial: Kling وبناء المشاهد</h2>
+        <p>الفكرة هنا أن كل مشهد يحتاج صورة بداية وصورة نهاية، والـ Prompt يصف الحركة بينهما. هذه من أهم الأفكار العملية في المحاضرة.</p>
+        <ol>
+          <li>أنشئ صور البداية والنهاية في ChatGPT أو Gemini.</li>
+          <li>نزّل الصور.</li>
+          <li>افتح Kling وارفع Start Frame وEnd Frame.</li>
+          <li>اطلب من ChatGPT كتابة Prompt للحركة بين الصورتين.</li>
+          <li>راجع النص ثم نفذ Generate.</li>
+        </ol>
+        <div class="box"><p><strong>قاعدة مهمة:</strong> End Frame للمشهد الأول تصبح Start Frame للمشهد الثاني، حتى لا يحدث قطع بصري مزعج بين المشاهد.</p></div>
+      </section>
+      <section id="canva">
+        <h2>الدمج النهائي في Canva</h2>
+        <p>بعد إنتاج المشاهد، أوضح المدرب أن Canva يمكن أن تكون الحل الأسرع لتجميعها.</p>
+        <ol>
+          <li>أنشئ مشروع فيديو.</li>
+          <li>ارفع المشاهد.</li>
+          <li>ضعها بترتيبها الصحيح.</li>
+          <li>أضف موسيقى أو نصًا عند الحاجة.</li>
+          <li>نزّل الناتج كـ MP4.</li>
+        </ol>
+      </section>
+      <section id="tasks">
+        <h2>المهام المطلوبة</h2>
+        <table>
+          <thead><tr><th>المهمة</th><th>الأداة</th><th>النتيجة</th></tr></thead>
+          <tbody>
+            <tr><td>تحسين Prompt خام</td><td>ChatGPT</td><td>Prompt احترافي</td></tr>
+            <tr><td>إنشاء موقع أولي</td><td>Design Arena</td><td>معاينة أو مشروع أولي</td></tr>
+            <tr><td>إنشاء فيديو قصير</td><td>Meta AI</td><td>فيديو مجاني تجريبي</td></tr>
+            <tr><td>إنشاء Start/End Frames</td><td>ChatGPT أو Gemini</td><td>صور مرجعية للمشهد</td></tr>
+            <tr><td>إنتاج مشهد قصير</td><td>Kling</td><td>مشهد متحرك</td></tr>
+            <tr><td>دمج المشاهد</td><td>Canva</td><td>فيديو مجمع بسيط</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="workflow">
+        <h2>أفضل Workflow للمحاضرة الأولى</h2>
+        <ul>
+          <li>فكرة -> ChatGPT -> Prompt احترافي</li>
+          <li>موقع -> Design Arena</li>
+          <li>فيديو -> Meta AI</li>
+          <li>مشاهد -> صور مرجعية -> Kling</li>
+          <li>دمج نهائي -> Canva</li>
+        </ul>
+      </section>
+      <section id="shots">
+        <h2>لقطات شاشة مقترحة</h2>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="assets/l1-tools.jpg" alt="تحسين البرومبت في ChatGPT">
+            <p>مثال على تحسين البرومبت داخل ChatGPT قبل نقل الفكرة إلى أداة التنفيذ.</p>
+          </figure>
+          <figure class="shot">
+            <img src="assets/l1-arena-website.jpg" alt="تجهيز Prompt موقع تعليمي">
+            <p>تجهيز Prompt موقع تعليمي بصيغة أوضح قبل استخدامه في Design Arena.</p>
+          </figure>
+          <figure class="shot">
+            <img src="assets/l1-meta-video.jpg" alt="تحضير Prompt فيديو">
+            <p>تحضير Prompt فيديو أقوى لاستخدامه مع أدوات صناعة الفيديو.</p>
+          </figure>
+          <figure class="shot">
+            <img src="assets/l1-kling-storyboard.jpg" alt="فكرة Storyboard والمشاهد">
+            <p>فكرة بناء المشاهد بصريًا عبر صور مرجعية ونصوص موجهة.</p>
+          </figure>
+        </div>
+      </section>
+      <section id="summary">
+        <h2>الخلاصة</h2>
+        <div class="box"><p>المحاضرة الأولى هي حجر الأساس: تعلمك كيف تفكر قبل أن تنفذ، وكيف تبني Prompt صحيحًا، وكيف تختار الأداة المناسبة، ثم كيف تنتقل من الفكرة إلى موقع أو فيديو أو مشهد قابل للدمج.</p></div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOT-TOT | المحاضرة الثالثة</title>
+  <meta name="description" content="دليل عربي شامل للمحاضرة الثالثة من دورة DOT-TOT: الموسيقى، الفيديو، العروض، Canva، Gamma، الكتب، والألعاب.">
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf9;
+      --ink: #1f2937;
+      --muted: #5b6472;
+      --line: #dfd5c6;
+      --brand: #0f766e;
+      --brand-2: #b45309;
+      --accent: #fef3c7;
+      --soft: #ecfdf5;
+      --shadow: 0 20px 50px rgba(31, 41, 55, 0.08);
+      --radius: 22px;
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("../assets/fonts/thmanyahserifdisplay-Regular.woff2") format("woff2");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("../assets/fonts/thmanyahserifdisplay-Medium.woff2") format("woff2");
+      font-weight:500;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("../assets/fonts/thmanyahserifdisplay-Bold.woff2") format("woff2");
+      font-weight:700;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("../assets/fonts/thmanyahserifdisplay-Black.woff2") format("woff2");
+      font-weight:900;
+      font-style:normal;
+      font-display:swap;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(15,118,110,.12), transparent 28%),
+        radial-gradient(circle at top left, rgba(180,83,9,.10), transparent 24%),
+        linear-gradient(180deg, #fcfaf6 0%, var(--bg) 100%);
+      line-height: 1.85;
+    }
+
+    .hero {
+      padding: 64px 20px 36px;
+    }
+
+    .hero-card {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(15,118,110,.96), rgba(17,94,89,.92));
+      color: #fff;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 34px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -80px auto;
+      width: 260px;
+      height: 260px;
+      background: rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3 { margin: 0 0 14px; line-height: 1.35; font-family:"Thmanyah Serif Display","Times New Roman",serif; }
+    h1 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight:900; }
+    h2 {
+      font-size: clamp(1.45rem, 2.3vw, 2rem);
+      color: #102a43;
+      margin-top: 34px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--line);
+      font-weight:700;
+    }
+    h3 {
+      font-size: 1.15rem;
+      color: #0f172a;
+      margin-top: 24px;
+      font-weight:700;
+    }
+
+    .hero p {
+      max-width: 860px;
+      margin: 0;
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.92);
+    }
+
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px 56px;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .toc, .content {
+      background: var(--paper);
+      border: 1px solid rgba(223,213,198,.95);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .toc {
+      position: sticky;
+      top: 18px;
+      padding: 22px 20px;
+    }
+
+    .toc h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      border: 0;
+      padding: 0;
+      color: var(--ink);
+    }
+
+    .toc a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 12px;
+      transition: .18s ease;
+      font-size: .96rem;
+    }
+
+    .toc a:hover {
+      background: #f3f8f7;
+      color: var(--brand);
+      transform: translateX(-2px);
+    }
+
+    .content {
+      padding: 30px 28px 38px;
+    }
+
+    .lead-box, .note, .task, .result, .warning {
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      margin: 18px 0;
+      border: 1px solid transparent;
+    }
+
+    .lead-box {
+      background: linear-gradient(180deg, #fffbeb 0%, #fff7da 100%);
+      border-color: #f2dfaa;
+    }
+
+    .note {
+      background: #f8fafc;
+      border-color: #dbe3ee;
+    }
+
+    .task {
+      background: #f0fdf4;
+      border-color: #bae6c6;
+    }
+
+    .result {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .warning {
+      background: #fff7ed;
+      border-color: #fed7aa;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: .95rem;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .quick-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: #083344;
+      background: #fef3c7;
+      border: 1px solid rgba(255,255,255,.35);
+      font-weight: 600;
+      transition: .18s ease;
+    }
+
+    .quick-links a:hover {
+      transform: translateY(-1px);
+      background: #fff7d6;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #083344;
+      background: rgba(255,255,255,.9);
+      font-weight: 600;
+    }
+
+    .breadcrumb {
+      max-width: 1180px;
+      margin: 0 auto 14px;
+      padding: 0 4px;
+      color: rgba(255,255,255,.92);
+      font-size: .95rem;
+    }
+
+    .breadcrumb a {
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,.4);
+    }
+
+    .toc-nav {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+    }
+
+    .toc-nav a {
+      display: block;
+      text-align: center;
+      background: #edf8f6;
+      color: #0f766e;
+      font-weight: 700;
+    }
+
+    ul, ol { margin: 10px 0 16px; padding-right: 20px; }
+    li { margin: 6px 0; }
+    p { margin: 10px 0 14px; }
+    code, pre {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: .95em;
+    }
+
+    pre {
+      direction: ltr;
+      text-align: left;
+      background: #0f172a;
+      color: #e5eefc;
+      padding: 18px;
+      border-radius: 18px;
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+    }
+
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: right;
+    }
+
+    th {
+      background: #f7f3ec;
+      color: #243b53;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .footer {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 2px dashed var(--line);
+      color: var(--muted);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .shot {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .shot p {
+      margin: 0;
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        position: static;
+      }
+    }
+    @media (max-width: 760px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-card">
+      <div class="breadcrumb">
+        <a href="../index.html">الرئيسية</a> / <span>المحاضرة الثالثة</span>
+      </div>
+      <div class="eyebrow">DOT-TOT</div>
+      <h1>المحاضرة الثالثة: دليل عربي شامل وتحويل كامل لمحتوى الجلسة إلى Tutorial عملي</h1>
+      <p>هذه الصفحة تحوّل الجلسة الثالثة إلى دليل تدريبي منظم خطوة بخطوة: ماذا شرح المدرب، ما الأدوات المستخدمة، ما المهام المطلوبة من المتدربين، كيف تُنفذ، وما النتيجة المتوقعة من كل جزء، مع التركيز على العربية، والعروض، والألعاب، والمخرجات القابلة للنشر.</p>
+      <div class="chips">
+        <span class="chip">Gemini</span>
+        <span class="chip">Arena</span>
+        <span class="chip">Gamma</span>
+        <span class="chip">Canva</span>
+        <span class="chip">Playable</span>
+        <span class="chip">KDP</span>
+        <span class="chip">Drive Portfolio</span>
+      </div>
+      <div class="quick-links">
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">فتح Gemini</a>
+        <a href="https://arena.ai/video" target="_blank" rel="noopener noreferrer">فتح Arena Video</a>
+        <a href="https://gamma.app/" target="_blank" rel="noopener noreferrer">فتح Gamma</a>
+        <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">فتح Canva</a>
+        <a href="https://playable.ai/" target="_blank" rel="noopener noreferrer">فتح Playable</a>
+      </div>
+      <div class="site-nav">
+        <a href="../index.html">العودة للرئيسية</a>
+        <a href="../Lecture 1/index.html">المحاضرة الأولى</a>
+        <a href="../Lecture 2/index.html">المحاضرة الثانية</a>
+        <a href="lecture-3-tutorial-ar.md">نسخة Markdown</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="toc">
+      <h2>فهرس الصفحة</h2>
+      <div class="toc-nav">
+        <a href="../index.html">العودة للرئيسية</a>
+        <a href="../Lecture 1/index.html">الذهاب إلى المحاضرة الأولى</a>
+        <a href="../Lecture 2/index.html">الذهاب إلى المحاضرة الثانية</a>
+      </div>
+      <a href="#overview">نظرة عامة</a>
+      <a href="#links">الروابط الرسمية</a>
+      <a href="#tools">الأدوات المذكورة</a>
+      <a href="#gemini">Tutorial 1: Gemini للموسيقى</a>
+      <a href="#prompting">Tutorial 2: ChatGPT للـ Prompt</a>
+      <a href="#arena">Tutorial 3: Arena للفيديو والموقع</a>
+      <a href="#interactive">Tutorial 4: التجربة التفاعلية</a>
+      <a href="#gamma">Tutorial 5: Gamma للعروض</a>
+      <a href="#arabic">Tutorial 6: حل مشاكل العربية</a>
+      <a href="#canva">Tutorial 7: Canva للتنظيف والتحسين</a>
+      <a href="#kdp">Tutorial 8: الكتب وKDP</a>
+      <a href="#playable">Tutorial 9: Playable للألعاب</a>
+      <a href="#tasks">المهام المطلوبة</a>
+      <a href="#portfolio">ملف الأعمال النهائي</a>
+      <a href="#extra-notes">ملاحظات إضافية</a>
+      <a href="#workflow">أفضل Workflow</a>
+      <a href="#summary">الملخص النهائي</a>
+    </aside>
+
+    <article class="content">
+      <section id="overview">
+        <h2>نظرة عامة</h2>
+        <div class="lead-box">
+          <p>المحاضرة الثالثة هي جلسة عملية مركبة تجمع بين عدة أدوات ذكاء اصطناعي، والهدف منها ليس مجرد التجربة، بل الخروج بنتائج حقيقية: أغنية، فيديو، موقع، عرض تقديمي، لعبة، وملف أعمال نهائي جاهز للتقييم.</p>
+        </div>
+        <p>ترتيب الجلسة كان يبدأ من مناقشة فيديو قصير سابق، ثم ينتقل إلى صناعة الأغاني في Gemini، وبعدها الفيديوهات والمواقع في Arena، ثم تجربة تفاعلية مبنية على الكود، ثم العروض في Gamma، ثم إصلاح العربية والخطوط عبر Canva، ثم الانتقال إلى الكتب وKDP، وأخيرًا إنشاء الألعاب ونشرها عبر Playable.</p>
+      </section>
+
+      <section id="links">
+        <h2>الروابط الرسمية السريعة</h2>
+        <p>هذه الروابط أضيفت لتجعل الصفحة عملية بالكامل. بدل أن يقرأ المتدرب فقط، يستطيع أن ينتقل مباشرة إلى الأداة ويبدأ التنفيذ.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>الأداة</th>
+              <th>الرابط</th>
+              <th>الاستخدام داخل المحاضرة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Gemini</td>
+              <td><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">gemini.google.com</a></td>
+              <td>إنشاء الأغاني والموسيقى</td>
+            </tr>
+            <tr>
+              <td>Gamma</td>
+              <td><a href="https://gamma.app/" target="_blank" rel="noopener noreferrer">gamma.app</a></td>
+              <td>إنشاء العروض التقديمية</td>
+            </tr>
+            <tr>
+              <td>Canva</td>
+              <td><a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">canva.com</a></td>
+              <td>تنظيف العروض وتحسينها</td>
+            </tr>
+            <tr>
+              <td>Design Arena</td>
+              <td><a href="https://designarena.ai/" target="_blank" rel="noopener noreferrer">designarena.ai</a></td>
+              <td>الدخول العام للأداة</td>
+            </tr>
+            <tr>
+              <td>Arena Video</td>
+              <td><a href="https://arena.ai/video" target="_blank" rel="noopener noreferrer">arena.ai/video</a></td>
+              <td>إنشاء الفيديوهات</td>
+            </tr>
+            <tr>
+              <td>Playable</td>
+              <td><a href="https://playable.ai/" target="_blank" rel="noopener noreferrer">playable.ai</a></td>
+              <td>إنشاء الألعاب ونشرها</td>
+            </tr>
+            <tr>
+              <td>Amazon KDP</td>
+              <td><a href="https://kdp.amazon.com/" target="_blank" rel="noopener noreferrer">kdp.amazon.com</a></td>
+              <td>نشر الكتب والملفات الجاهزة</td>
+            </tr>
+            <tr>
+              <td>Discord</td>
+              <td><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">discord.com</a></td>
+              <td>المشاركة في المجتمعات أو المسابقات</td>
+            </tr>
+            <tr>
+              <td>Google Drive</td>
+              <td><a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">drive.google.com</a></td>
+              <td>تجميع ملف الأعمال النهائي</td>
+            </tr>
+            <tr>
+              <td>فيديو المحاضرة</td>
+              <td><a href="https://vimeo.com/1204237146/77f312d43b" target="_blank" rel="noopener noreferrer">vimeo.com/1204237146/77f312d43b</a></td>
+              <td>الرجوع إلى المصدر الأصلي للمراجعة</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="tools">
+        <h2>الأدوات المذكورة في الجلسة</h2>
+        <ul>
+          <li><strong>Gemini:</strong> لتوليد الموسيقى والأغاني وتجارب أخرى.</li>
+          <li><strong>ChatGPT:</strong> لكتابة Prompt أوضح وأقوى قبل إدخاله في الأدوات الأخرى.</li>
+          <li><strong>Arena / Design Arena:</strong> للفيديو، والمواقع، وبعض الأعمال التفاعلية.</li>
+          <li><strong>Gamma:</strong> لإنشاء عروض تقديمية بسرعة من نص أو ملف أو رابط.</li>
+          <li><strong>Canva:</strong> لتنظيف المخرجات، حذف العلامات المائية، وتحسين الشكل والحركة.</li>
+          <li><strong>Playable:</strong> لإنشاء ألعاب بسيطة قابلة للتجربة والنشر.</li>
+          <li><strong>KDP:</strong> للنشر، مع ملاحظات خاصة بالعربية.</li>
+        </ul>
+      </section>
+
+      <section id="gemini">
+        <h2>Tutorial 1: إنشاء موسيقى أو أغنية باستخدام Gemini</h2>
+        <p>شرح المدرب أن Gemini المجاني يسمح غالبًا بتجارب محدودة يوميًا، تقريبًا من محاولتين إلى ثلاث محاولات. كما أوضح أن اختيار النموذج مهم، وأن استخدام <strong>Pro</strong> يعطي نتائج أفضل من بعض الإعدادات الخفيفة مثل <strong>Flash</strong> التي قد تخرج مقطعًا أقصر.</p>
+        <h3>الخطوات</h3>
+        <ol>
+          <li>افتح Gemini.</li>
+          <li>اختر <strong>Create music</strong>.</li>
+          <li>تأكد من النموذج المستخدم، ويفضل اختيار Pro إذا كان متاحًا.</li>
+          <li>اكتب وصف الأغنية بدقة.</li>
+          <li>اضغط Generate وانتظر النتيجة.</li>
+          <li>جرّب الاستماع ثم التنزيل كفيديو أو صوت فقط حسب الخيارات المتاحة.</li>
+        </ol>
+        <h3>مثال Prompt</h3>
+        <pre>أنشئ أغنية أطفال باللغة العربية بصوت عميق قريب من Batman،
+مع لحن ممتع وخفيف ومناسب لفيديو قصير للأطفال.</pre>
+        <div class="note">
+          <p><strong>ملاحظات من الجلسة:</strong> المدرب رأى أن Gemini أفضل من Suno في العربي، بينما Suno أقوى أحيانًا في الحس الموسيقي والتعبير. كما ظهرت حالة أن بعض الطلاب نزلت معهم الأغنية كاملة، وآخرين ظهرت لهم نسخة 30 ثانية فقط.</p>
+        </div>
+        <div class="task">
+          <p><strong>المهمة:</strong> أنشئ أغنية عربية قصيرة، وجرّب تنزيلها إن أمكن.</p>
+        </div>
+        <div class="result">
+          <p><strong>النتيجة المتوقعة:</strong> مقطع موسيقي أو أغنية قصيرة قابلة للتجربة والاستخدام.</p>
+        </div>
+      </section>
+
+      <section id="prompting">
+        <h2>Tutorial 2: استخدام ChatGPT لصناعة Prompt احترافي</h2>
+        <p>المدرب كرر أكثر من مرة أن أفضل مخرج يأتي عندما تبدأ من ChatGPT. بدلاً من الكتابة السريعة داخل الأداة، اطلب من ChatGPT أن يكتب لك Prompt واضحًا ومفصلًا ومناسبًا للأداة المستهدفة.</p>
+        <pre>اكتب لي Prompt احترافي لإنشاء [فيديو / لعبة / أغنية / عرض تقديمي]
+عن موضوع [الموضوع]
+والجمهور المستهدف هو [الجمهور]
+وبأسلوب [الأسلوب]
+واجعل الصياغة مناسبة للاستخدام داخل [اسم الأداة].</pre>
+        <div class="note">
+          <p>الفائدة من هذه الخطوة أنها تقلل التخمين داخل الأداة وتزيد من دقة النتيجة، سواء كنت تعمل على فيديو أو عرض أو لعبة.</p>
+        </div>
+      </section>
+
+      <section id="arena">
+        <h2>Tutorial 3: Arena للفيديو والموقع</h2>
+        <p>أوضح المدرب أن Arena ليست فقط للفيديو، بل يمكن استخدامها للفيديو، والمواقع، والألعاب، والعناصر ثلاثية الأبعاد، والبيانات المرئية، وعناصر الواجهات.</p>
+        <h3>لإنشاء فيديو</h3>
+        <ol>
+          <li>اختر وضع <strong>Video / Generate Video</strong>.</li>
+          <li>لا تضع الوصف في Ask Anything إذا كان المطلوب فيديو.</li>
+          <li>خذ Prompt من ChatGPT.</li>
+          <li>الصقه داخل خانة وصف الفيديو.</li>
+          <li>أضف صورة مرجعية من <strong>Add Files</strong> إذا أردت ثبات شخصية أو شكل.</li>
+          <li>ابدأ التوليد وانتظر النتيجة.</li>
+        </ol>
+        <h3>لإنشاء موقع</h3>
+        <ol>
+          <li>أنشئ مشروع Website داخل الأداة.</li>
+          <li>انتظر حتى ينتهي الإنشاء.</li>
+          <li>نزّل الناتج بصيغة <strong>HTML</strong>.</li>
+          <li>ارفعه لاحقًا على الاستضافة.</li>
+        </ol>
+        <div class="warning">
+          <p><strong>مشكلة ذكرت في الجلسة:</strong> إذا لم يكتمل الموقع أو تأخر أو لم يتم تنزيله بشكل نهائي، يمكن مؤقتًا عمل لقطة شاشة واضحة ورفعها كإثبات على العمل.</p>
+        </div>
+        <div class="task">
+          <p><strong>المهمة:</strong> أنشئ فيديو قصير أو نموذج موقع. وإن تعذر تنزيل الموقع، احفظ لقطة شاشة.</p>
+        </div>
+      </section>
+
+      <section id="interactive">
+        <h2>Tutorial 4: تجربة تفاعلية أو محاكاة مبنية على الكود</h2>
+        <p>في الجلسة ظهرت تجربة تتعلق بـ Pendulum بهدف توضيح أن الناتج الأفضل ليس مجرد صورة، بل شيء تتغير قيمه عندما تغير المدخلات.</p>
+        <ol>
+          <li>اطلب رسم الفكرة أو شرحها.</li>
+          <li>اطلب بعدها مباشرة كودًا يجعلها تفاعلية.</li>
+          <li>راجع القيم الناتجة مثل طول الخيط أو الكتلة أو الجاذبية.</li>
+          <li>إذا خرج الناتج ناقصًا، اطلب: <strong>Fix it</strong> أو تعديلًا أوضح.</li>
+        </ol>
+        <div class="result">
+          <p><strong>النتيجة المتوقعة:</strong> تجربة تتغير مع تغيّر القيم، لا مجرد صورة ثابتة.</p>
+        </div>
+      </section>
+
+      <section id="gamma">
+        <h2>Tutorial 5: إنشاء عرض تقديمي باستخدام Gamma</h2>
+        <p>Gamma كانت الأداة الأساسية في الجلسة لصناعة الشرائح بسرعة. يمكن استخدامها من Prompt مباشر، أو من نص جاهز، أو من ملف، أو من رابط.</p>
+        <h3>المسار العملي</h3>
+        <ol>
+          <li>افتح Gamma واختر <strong>Presentation</strong>.</li>
+          <li>جهّز النص في ChatGPT.</li>
+          <li>الصق النص داخل Gamma.</li>
+          <li>اختر طريقة المعالجة:
+            <ul>
+              <li>Outline</li>
+              <li>Summary</li>
+              <li>Preserve</li>
+            </ul>
+          </li>
+          <li>اختر لغة الإخراج: العربية.</li>
+          <li>اختر Theme.</li>
+          <li>اختر مصدر الصور: AI أو Stock أو Placeholder أو بدون صور.</li>
+          <li>إذا استخدمت AI Images فاختر Style مناسبًا.</li>
+          <li>ابدأ التوليد وراجع النتيجة.</li>
+        </ol>
+        <div class="note">
+          <p>المدرب أشار إلى أن النسخة المجانية محدودة، وأن العروض المولدة قد تظهر معها عبارة <strong>Made with Gamma</strong> أو بعض العيوب في العربية.</p>
+        </div>
+        <div class="task">
+          <p><strong>المهمة:</strong> أنشئ عرضًا عربيًا أوليًا في Gamma اعتمادًا على نص من ChatGPT.</p>
+        </div>
+      </section>
+
+      <section id="arabic">
+        <h2>Tutorial 6: حل مشاكل العربية والخطوط وPowerPoint</h2>
+        <p>هذا من أهم أجزاء المحاضرة. الطلاب واجهوا مشاكل في العربية مثل تداخل السطور، تشوه الخطوط، انقلاب الاتجاه، وضعف التوافق مع PowerPoint.</p>
+        <h3>الخلاصة العملية التي استقر عليها الشرح</h3>
+        <ol>
+          <li>أنشئ العرض في Gamma.</li>
+          <li>نزله كـ <strong>PDF</strong> أولًا.</li>
+          <li>ارفع ملف PDF إلى Canva.</li>
+          <li>نظف الشرائح يدويًا هناك.</li>
+          <li>نزّل الناتج النهائي من Canva بصيغة PDF أو PowerPoint.</li>
+        </ol>
+        <h3>إذا طلبت الأداة تثبيت الخطوط</h3>
+        <ol>
+          <li>افتح ملف الخطوط المضغوط.</li>
+          <li>ادخل على كل ملف خط.</li>
+          <li>اضغط مرتين على اسم الخط.</li>
+          <li>اختر Install.</li>
+        </ol>
+        <div class="warning">
+          <p><strong>تنبيه مهم:</strong> المدرب كان واضحًا أن هذه الأدوات تعمل أفضل بالإنجليزية، لذلك التعديل اليدوي بالعربية متوقع وطبيعي.</p>
+        </div>
+      </section>
+
+      <section id="canva">
+        <h2>Tutorial 7: Canva للتنظيف والتحسين البصري</h2>
+        <h3>أولًا: حذف Made with Gamma</h3>
+        <ol>
+          <li>افتح ملف الـ PDF داخل Canva.</li>
+          <li>ادخل إلى كل شريحة.</li>
+          <li>حدد عبارة <strong>Made with Gamma</strong>.</li>
+          <li>احذفها يدويًا.</li>
+        </ol>
+        <h3>ثانيًا: إصلاح التنسيق</h3>
+        <ol>
+          <li>اضبط المسافات بين الفقرات.</li>
+          <li>أضف Enter عند الحاجة.</li>
+          <li>غيّر الخط أو Theme إذا لزم.</li>
+          <li>احذف العناوين الزائدة مثل شريحة 1 وشريحة 2 إذا ظهرت.</li>
+        </ol>
+        <h3>ثالثًا: تحسين الشكل والحركة</h3>
+        <ul>
+          <li>استخدم <strong>Layers</strong> لترتيب العناصر.</li>
+          <li>استخدم <strong>Send to Back</strong> لإرجاع العناصر للخلف.</li>
+          <li>جرّب <strong>Effects</strong> على النص.</li>
+          <li>انسخ الشريحة عبر <strong>Duplicate</strong>.</li>
+          <li>استخدم <strong>Match and Move</strong> لصناعة انتقالات ذكية.</li>
+          <li>استخدم <strong>Magic Grab</strong> لفصل عنصر من صورة وتحريكه.</li>
+        </ul>
+        <div class="task">
+          <p><strong>المهمة:</strong> خذ عرض Gamma، نظفه في Canva، واحذف العلامة المائية، ثم أضف تحسينًا بصريًا واحدًا على الأقل.</p>
+        </div>
+        <div class="result">
+          <p><strong>النتيجة المتوقعة:</strong> عرض عربي نظيف، أوضح بصريًا، وجاهز للمشاركة أو التحميل.</p>
+        </div>
+      </section>
+
+      <section id="kdp">
+        <h2>Tutorial 8: الكتب وKDP ومشكلة العربية</h2>
+        <p>المدرب ربط مشاكل العربية في العروض بمشاكل مشابهة في النشر على KDP. الحل العملي الذي ذكره هو جعل الصفحات نفسها تصميمات جاهزة تحتوي النص كجزء بصري من الصفحة، ثم تصديرها PDF.</p>
+        <ol>
+          <li>صمم الصفحة بصريًا داخل Canva.</li>
+          <li>ضع النص داخل التصميم نفسه.</li>
+          <li>استخدم صور AI إذا رغبت.</li>
+          <li>راجع المحتوى يدويًا.</li>
+          <li>نزّل الملف بصيغة PDF.</li>
+        </ol>
+        <div class="note">
+          <p>الرسالة الأساسية هنا أن استخدام الذكاء الاصطناعي مسموح عمليًا، لكن يجب أن يظهر دورك في التحرير والمراجعة والاختيار، لا أن يكون المخرج خامًا بالكامل.</p>
+        </div>
+      </section>
+
+      <section id="playable">
+        <h2>Tutorial 9: إنشاء لعبة باستخدام Playable</h2>
+        <p>في الجزء الأخير من الجلسة، انتقل الشرح إلى Playable لصناعة ألعاب سريعة وبسيطة. أوضح المدرب أن الحساب المجاني يمنح قرابة 100 Credit يوميًا، تكفي تقريبًا لصناعة لعبتين بسيطتين.</p>
+        <h3>خطوات العمل</h3>
+        <ol>
+          <li>افتح Playable وسجل الدخول.</li>
+          <li>اطلب من ChatGPT كتابة Prompt مناسب للعبة.</li>
+          <li>الصق الـ Prompt داخل Playable.</li>
+          <li>انتظر حتى تنتهي المنصة من البناء والمراجعة.</li>
+          <li>جرّب اللعبة.</li>
+          <li>إذا احتاجت تعديلًا، استخدم Edit.</li>
+          <li>إذا وصلت لنتيجة جيدة، اضغط Post.</li>
+        </ol>
+        <h3>نقاط مهمة جدًا</h3>
+        <ul>
+          <li>الألعاب الأفضل هنا تكون قصيرة وسريعة وليست ضخمة.</li>
+          <li>يمكن أن تطلب من الأداة أن تضيف Tutorial إذا كانت اللعبة غير واضحة.</li>
+          <li>إذا لم تعمل Post تبقى اللعبة Draft وغير ظاهرة للآخرين.</li>
+          <li>الرابط الصحيح للمشاركة يؤخذ من Profile بعد النشر.</li>
+          <li>يمكن التعديل بعد النشر عبر Edit ثم Update.</li>
+          <li>يمكن العودة لنسخة سابقة عبر History.</li>
+        </ul>
+        <div class="warning">
+          <p><strong>معلومة إضافية من الجلسة:</strong> ذُكرت جائزة بقيمة 10,000 دولار مرتبطة بألعاب تخص كأس العالم، مع نصيحة بالدخول إلى Discord وإرسال المشاركات هناك.</p>
+        </div>
+      </section>
+
+      <section id="tasks">
+        <h2>المهام المطلوبة من المتدربين</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>المهمة</th>
+              <th>الأداة</th>
+              <th>الخطوات المختصرة</th>
+              <th>النتيجة المتوقعة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>إنشاء أغنية عربية قصيرة</td>
+              <td>Gemini</td>
+              <td>اختيار Create music ثم كتابة Prompt وتوليد النتيجة</td>
+              <td>مقطع موسيقي أو أغنية قصيرة</td>
+            </tr>
+            <tr>
+              <td>إنشاء فيديو قصير</td>
+              <td>Arena</td>
+              <td>اختيار Video ثم وضع Prompt وإضافة Reference عند الحاجة</td>
+              <td>فيديو تجريبي</td>
+            </tr>
+            <tr>
+              <td>إنشاء موقع أو معاينة صفحة</td>
+              <td>Arena</td>
+              <td>إنشاء Website ثم تنزيل HTML أو حفظ Screenshot</td>
+              <td>ملف HTML أو لقطة شاشة</td>
+            </tr>
+            <tr>
+              <td>إنشاء عرض عربي</td>
+              <td>Gamma</td>
+              <td>إدخال نص من ChatGPT ثم اختيار العربية والتوليد</td>
+              <td>عرض أولي</td>
+            </tr>
+            <tr>
+              <td>تنظيف العرض</td>
+              <td>Canva</td>
+              <td>رفع PDF وحذف Made with Gamma وضبط التنسيق</td>
+              <td>عرض نظيف صالح للمشاركة</td>
+            </tr>
+            <tr>
+              <td>إضافة حركة احترافية</td>
+              <td>Canva</td>
+              <td>نسخ شريحة واستخدام Match and Move</td>
+              <td>انتقال بصري أفضل</td>
+            </tr>
+            <tr>
+              <td>إنشاء لعبة بسيطة</td>
+              <td>Playable</td>
+              <td>وضع Prompt ثم Preview ثم Edit ثم Post</td>
+              <td>لعبة منشورة برابط</td>
+            </tr>
+            <tr>
+              <td>تجهيز ملف الأعمال</td>
+              <td>Drive</td>
+              <td>جمع الروابط والملفات واللقطات داخل مجلد واحد</td>
+              <td>Portfolio جاهز للتقييم</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note">
+          <p>لا يوجد في الفيديو اختبار رسمي مكتوب، لكن التطبيق العملي هو التقييم الحقيقي. كل ناتج تنجزه هنا يعتبر جزءًا من التقييم النهائي.</p>
+        </div>
+      </section>
+
+      <section id="portfolio">
+        <h2>ملف الأعمال النهائي المطلوب</h2>
+        <p>في نهاية الجلسة طلب المدرب بشكل واضح أن يجمع الطلاب أعمالهم في <strong>Portfolio</strong> ويضعوه على Drive.</p>
+        <ul>
+          <li>فيديوهات</li>
+          <li>صور</li>
+          <li>ألعاب</li>
+          <li>عروض</li>
+          <li>أي مشروع آخر نتج عن التدريب</li>
+        </ul>
+        <div class="task">
+          <p><strong>آخر موعد المذكور في الجلسة:</strong> يوم الاثنين الساعة 12:00.</p>
+        </div>
+        <div class="result">
+          <p><strong>موعد التقييم:</strong> صباح الثلاثاء.</p>
+        </div>
+      </section>
+
+      <section id="extra-notes">
+        <h2>ملاحظات إضافية من الجلسة</h2>
+        <p>ذُكرت في المحاضرة أداة <strong>Google Vids</strong> بشكل سريع، لكن المدرب أوضح أنها لم تكن محور التطبيق العملي في ذلك اليوم. لذلك تم توثيقها هنا كجزء من خريطة الأدوات المذكورة، لا كجزء من المسار التنفيذي الأساسي للمحاضرة.</p>
+        <div class="note">
+          <p>كذلك أشارت الجلسة إلى أن بعض الأدوات لها تطبيقات على الهاتف، وأن هذا قد يكون مفيدًا للطلاب إذا كانت هناك مشاكل في اللابتوب أو سرعة الوصول من الهاتف أسهل.</p>
+        </div>
+      </section>
+
+      <section id="workflow">
+        <h2>أفضل Workflow مستخلص من المحاضرة</h2>
+        <ul>
+          <li><strong>للموسيقى:</strong> ChatGPT ثم Gemini ثم تجربة وتنزيل.</li>
+          <li><strong>للفيديو:</strong> ChatGPT ثم Arena ثم Add Files ثم Generate.</li>
+          <li><strong>للعروض:</strong> ChatGPT ثم Gamma ثم PDF ثم Canva ثم تنزيل نهائي.</li>
+          <li><strong>للكتب:</strong> محتوى وصور ثم Canva ثم PDF ثم KDP.</li>
+          <li><strong>للألعاب:</strong> ChatGPT ثم Playable ثم Preview ثم Edit ثم Post.</li>
+        </ul>
+        <div class="note">
+          <p><strong>بدء سريع:</strong> إذا أردت تنفيذ المحاضرة بأقل تشتت، افتح أولًا ChatGPT لكتابة الـ Prompt، ثم افتح الأداة المستهدفة مباشرة من الروابط السريعة في أعلى الصفحة.</p>
+        </div>
+      </section>
+
+      <section id="summary">
+        <h2>الملخص النهائي</h2>
+        <div class="lead-box">
+          <p>جوهر المحاضرة الثالثة هو أن الذكاء الاصطناعي يعطيك نقطة البداية السريعة، لكن الجودة الحقيقية تأتي من المراجعة، والتنظيف، وتحسين النتيجة، ثم تحويلها إلى مخرج نهائي قابل للتسليم أو النشر.</p>
+        </div>
+        <p>أهم ما خرجنا به من الجلسة:</p>
+        <ol>
+          <li>ابدأ من Prompt قوي، ويفضل صياغته في ChatGPT.</li>
+          <li>لا تتوقع أن العربية ستخرج مثالية من أول مرة.</li>
+          <li>PDF ثم Canva هو المسار الأقوى للعروض العربية.</li>
+          <li>Canva ليست فقط للتصميم، بل أيضًا للإنقاذ والتنظيف والتحسين.</li>
+          <li>Playable مناسبة للبدء السريع في الألعاب القصيرة.</li>
+          <li>ملف الأعمال هو المخرج الأهم في النهاية.</li>
+        </ol>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="assets/l3-gemini-music.jpg" alt="واجهة Gemini لصناعة الموسيقى">
+            <p>واجهة Gemini أثناء استخدام Create Music وصناعة أغنية من Prompt مباشر.</p>
+          </figure>
+          <figure class="shot">
+            <img src="assets/l3-canva-fix.jpg" alt="إصلاح العرض داخل Canva">
+            <p>مثال عملي على رفع العرض إلى Canva لمعالجة العربية وتنظيف النتيجة.</p>
+          </figure>
+          <figure class="shot">
+            <img src="assets/l3-playable.jpg" alt="بناء لعبة داخل Playable">
+            <p>واجهة Playable أثناء بناء لعبة ومراجعة النتيجة التفاعلية.</p>
+          </figure>
+        </div>
+        <div class="footer">
+          <p>تم إعداد هذه الصفحة كنسخة ويب قابلة للرفع مباشرة. ويمكن استخدامها كأساس لنشر محتوى المحاضرة الثالثة أو إطلاقها على استضافة ثابتة.</p>
+          <p><a href="../index.html">العودة إلى الصفحة الرئيسية</a> | <a href="../Lecture 1/index.html">المحاضرة الأولى</a> | <a href="../Lecture 2/index.html">المحاضرة الثانية</a></p>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

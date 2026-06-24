@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOT-TOT | بوابة المحاضرات</title>
+  <style>
+    :root{
+      --bg:#f5efe5; --ink:#1f2937; --muted:#5f6b7a; --paper:#fffdf9; --line:#ddd4c6;
+      --brand:#0f766e; --brand2:#b45309; --shadow:0 20px 50px rgba(15,23,42,.08); --radius:24px;
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("assets/fonts/thmanyahserifdisplay-Regular.woff2") format("woff2");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("assets/fonts/thmanyahserifdisplay-Medium.woff2") format("woff2");
+      font-weight:500;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("assets/fonts/thmanyahserifdisplay-Bold.woff2") format("woff2");
+      font-weight:700;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Thmanyah Serif Display";
+      src:url("assets/fonts/thmanyahserifdisplay-Black.woff2") format("woff2");
+      font-weight:900;
+      font-style:normal;
+      font-display:swap;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.8;background:
+      radial-gradient(circle at top right, rgba(15,118,110,.12), transparent 24%),
+      radial-gradient(circle at top left, rgba(180,83,9,.10), transparent 22%),
+      linear-gradient(180deg,#fcfaf6,var(--bg));}
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+    .hero{background:linear-gradient(135deg,rgba(15,118,110,.96),rgba(180,83,9,.88));color:#fff;border-radius:30px;padding:38px 34px;box-shadow:var(--shadow)}
+    .eyebrow{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:14px;margin-bottom:12px}
+    h1,h2,h3{margin:0 0 14px;line-height:1.35;font-family:"Thmanyah Serif Display","Times New Roman",serif} h1{font-size:clamp(2rem,4vw,3.4rem);font-weight:900} h2{font-size:clamp(1.4rem,2.2vw,2rem);font-weight:700}
+    h3{font-weight:700}
+    .hero p{max-width:880px;margin:0;color:rgba(255,255,255,.94)}
+    .quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .quick a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:14px;background:#fef3c7;color:#083344;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#edf9f7;color:#0f766e;font-size:13px;margin-bottom:10px}
+    .muted{color:var(--muted)}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .actions a{padding:10px 14px;border-radius:12px;background:#f3f8f7;color:#104d47;font-weight:700}
+    .section{margin-top:30px}
+    ul{padding-right:20px}
+    .footer{margin-top:26px;padding-top:20px;border-top:2px dashed rgba(255,255,255,.22);color:rgba(255,255,255,.9)}
+    @media (max-width:980px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">DOT-TOT Training Hub</div>
+      <h1>بوابة محاضرات DOT-TOT</h1>
+      <p>هذه البوابة تجمع المحاضرات الثلاث في موقع عربي واحد جاهز للتصفح والرفع. كل محاضرة تحتوي على دليل تدريبي منظم، روابط الأدوات الرسمية، خطوات تنفيذ، المهام المطلوبة، ونسخة Markdown قابلة للتعديل أو التطوير.</p>
+      <div class="quick">
+        <a href="Lecture 1/index.html">المحاضرة الأولى</a>
+        <a href="Lecture 2/index.html">المحاضرة الثانية</a>
+        <a href="Lecture 3/index.html">المحاضرة الثالثة</a>
+      </div>
+      <div class="footer">
+        <p>روابط المصدر: <a href="https://vimeo.com/1203468005/b82e151a6f" target="_blank" rel="noopener noreferrer">Lecture 1</a> | <a href="https://vimeo.com/1203865166/a6736fa5f7" target="_blank" rel="noopener noreferrer">Lecture 2</a> | <a href="https://vimeo.com/1204237146/77f312d43b" target="_blank" rel="noopener noreferrer">Lecture 3</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>المحاضرات</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="tag">Lecture 1</div>
+          <h3>الأساس: اختيار الأداة وكتابة Prompt وبناء أول موقع وفيديو</h3>
+          <p class="muted">تغطي مقارنة الأدوات، Prompt Engineering، الفرق بين Agent وChatbot، Design Arena، Meta AI، Kling، وربط المشاهد داخل Canva.</p>
+          <div class="actions">
+            <a href="Lecture 1/index.html">فتح صفحة الويب</a>
+            <a href="Lecture 1/lecture-1-tutorial-ar.md">فتح Markdown</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="tag">Lecture 2</div>
+          <h3>الإنتاج العملي: Watermark وAvatar Video والصوتيات</h3>
+          <p class="muted">تركز على إزالة العلامات المائية، تنزيل الفيديو، HeyGen، ElevenLabs، Suno، تعديل الصوت في Canva، وأدوات Meta البحثية.</p>
+          <div class="actions">
+            <a href="Lecture 2/index.html">فتح صفحة الويب</a>
+            <a href="Lecture 2/lecture-2-tutorial-ar.md">فتح Markdown</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="tag">Lecture 3</div>
+          <h3>العروض والألعاب: Gemini وGamma وCanva وPlayable</h3>
+          <p class="muted">تغطي الموسيقى، الفيديو، العروض العربية، إصلاح الخطوط، Canva، الكتب، وPlayable مع المهام النهائية وملف الأعمال.</p>
+          <div class="actions">
+            <a href="Lecture 3/index.html">فتح صفحة الويب</a>
+            <a href="Lecture 3/lecture-3-tutorial-ar.md">فتح Markdown</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2>تحسينات جاهزة داخل الحزمة</h2>
+        <ul>
+          <li>كل محاضرة لها نسخة Web ونسخة Markdown.</li>
+          <li>كل محاضرة تحتوي روابط رسمية قابلة للضغط.</li>
+          <li>هناك Workflow واضح ومهام عملية ونتائج متوقعة.</li>
+          <li>كل صفحة مهيأة للعربية واتجاه RTL.</li>
+          <li>الهيكل جاهز لإضافة لقطات شاشة لاحقًا دون إعادة بناء الموقع من الصفر.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
